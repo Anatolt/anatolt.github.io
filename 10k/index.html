@@ -8,7 +8,7 @@
     :root{font-family:Inter,Arial,sans-serif;color:#e8e8e5;background:#141719;--panel:#202528;--line:#3a4245;--muted:#aeb8b8;--cyan:#73d8df;--amber:#f4bd6a;--red:#f1887a}
     *{box-sizing:border-box} body{margin:0;min-height:100vh} button,input,select{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
     .app{max-width:1600px;margin:auto;padding:20px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px}
-    header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0 17px;gap:14px}
+    header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0 17px;gap:14px}.header-actions{display:flex;align-items:center;gap:14px}.options-link{color:var(--cyan);font-size:12px;white-space:nowrap}
     h1{font-size:23px;margin:0;font-weight:650;letter-spacing:-.03em} h2{font-size:17px;margin:0 0 15px} h3{font-size:13px;margin:0 0 11px;color:var(--muted);font-weight:550}
     p{margin:0}.subtitle{font-size:13px;color:var(--muted);margin-top:5px}.status{display:flex;gap:8px;align-items:center;color:var(--cyan);font-size:13px;white-space:nowrap}.dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
     .sidebar,.main{min-width:0}.sidebar{background:#1b2022;border:1px solid var(--line);border-radius:11px;padding:17px;align-self:start}.scene-list{display:grid;gap:8px}.scene{width:100%;text-align:left;background:#272d30;color:#e5e9e9;border:1px solid transparent;border-radius:7px;padding:13px}.scene:hover{border-color:#718185}.scene.active{border-color:var(--cyan);background:#26383c}.scene small{display:block;color:var(--muted);margin-top:5px}.scene.active small{color:#b4dce0}.scene-num{font-size:11px;color:var(--amber);margin-right:8px}
@@ -32,7 +32,7 @@
   <div class="app">
     <header>
       <div><h1>10,000 Years of Smoke</h1><p class="subtitle">Sound desk · rehearsal audio</p></div>
-      <div class="status"><span class="dot"></span><span id="status">Desk ready</span></div>
+      <div class="header-actions"><a class="options-link" href="sounds.html">Sound options</a><div class="status"><span class="dot"></span><span id="status">Desk ready</span></div></div>
     </header>
 
     <aside class="sidebar" aria-label="Scene list">
