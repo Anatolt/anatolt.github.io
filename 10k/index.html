@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10,000 Years of Smoke — Sound Desk</title>
+  <style>
+    :root{font-family:Inter,Arial,sans-serif;color:#e8e8e5;background:#141719;--panel:#202528;--line:#3a4245;--muted:#aeb8b8;--cyan:#73d8df;--amber:#f4bd6a;--red:#f1887a}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh} button,input,select{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+    .app{max-width:1600px;margin:auto;padding:20px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px}
+    header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0 17px;gap:14px}
+    h1{font-size:23px;margin:0;font-weight:650;letter-spacing:-.03em} h2{font-size:17px;margin:0 0 15px} h3{font-size:13px;margin:0 0 11px;color:var(--muted);font-weight:550}
+    p{margin:0}.subtitle{font-size:13px;color:var(--muted);margin-top:5px}.status{display:flex;gap:8px;align-items:center;color:var(--cyan);font-size:13px;white-space:nowrap}.dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+    .sidebar,.main{min-width:0}.sidebar{background:#1b2022;border:1px solid var(--line);border-radius:11px;padding:17px;align-self:start}.scene-list{display:grid;gap:8px}.scene{width:100%;text-align:left;background:#272d30;color:#e5e9e9;border:1px solid transparent;border-radius:7px;padding:13px}.scene:hover{border-color:#718185}.scene.active{border-color:var(--cyan);background:#26383c}.scene small{display:block;color:var(--muted);margin-top:5px}.scene.active small{color:#b4dce0}.scene-num{font-size:11px;color:var(--amber);margin-right:8px}
+    .main{display:grid;gap:16px;align-content:start}.notice{border-left:3px solid var(--amber);background:#342d23;padding:10px 13px;font-size:12px;color:#edcf9f;border-radius:4px}
+    .transport{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:#263236;border:1px solid #536a70;border-radius:11px;padding:20px}.eyebrow{font-size:12px;color:#b9d1d2}.scene-title{font-size:30px;font-weight:650;letter-spacing:-.04em;margin:4px 0}.scene-desc{font-size:13px;color:#c5d0d0}.transport-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.mobile-picker{display:none}
+    .btn{border:1px solid #607074;background:#354145;color:#eff4f4;border-radius:7px;padding:10px 13px;min-height:42px;font-weight:600}.btn:hover{filter:brightness(1.13)}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#112124}.btn.danger{background:#4b2827;border-color:#b56a61;color:#ffe0dc}.btn:disabled{opacity:.42;cursor:not-allowed}
+    .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.85fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}.panel-head h2{margin:0}.pill{border:1px solid #627579;color:#c2dfe1;border-radius:100px;padding:4px 9px;font-size:11px;white-space:nowrap}.pill.off{border-color:#695556;color:#ceaaaa}
+    .channel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.channel:first-of-type{border-top:0;padding-top:0}.channel-name{font-weight:600}.channel-note{font-size:12px;color:var(--muted);margin-top:3px}.channel-controls{display:flex;align-items:center;gap:9px}.tiny{padding:7px 10px;min-height:35px;font-size:12px}.slider-row{grid-column:1/-1;display:flex;gap:12px;align-items:center}.slider-row input{width:100%;accent-color:var(--cyan)}.slider-row output{width:34px;text-align:right;font-size:12px;color:var(--muted)}
+    .cue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cue{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;min-height:68px;padding:12px;border:1px solid #596468;border-radius:8px;background:#30383b;color:#f2f4f3;font-weight:600}.cue:hover{border-color:var(--amber);background:#3a3b36}.cue kbd{font-family:inherit;color:#b9c3c4;font-size:11px;border:1px solid #6e797b;border-radius:4px;padding:3px 5px}.cue.flash{background:#705332;border-color:var(--amber)}.no-cues{grid-column:1/-1;color:var(--muted);font-size:13px;padding:7px 0}
+    .bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px}.log{height:125px;overflow:auto;list-style:none;padding:0;margin:0;font-size:12px;color:#cbd2d2}.log li{padding:6px 0;border-bottom:1px solid #374044}.log time{color:#91a5a8;margin-right:8px}.key-help{font-size:12px;color:var(--muted);line-height:1.75}.key-help strong{color:#e8eded}
+    .master{display:flex;align-items:center;gap:12px}.master label{font-size:12px;white-space:nowrap}.master input{accent-color:var(--amber);width:100%}.master output{font-size:12px;color:var(--muted);width:36px;text-align:right}
+    @media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{order:1}.main{order:2}.scene-list{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:690px){
+      body{min-width:320px}.app{display:block;padding:8px 8px 12px}header{padding:3px 4px 8px;margin-bottom:8px}h1{font-size:17px}.subtitle{font-size:11px;margin-top:2px}.status,.sidebar,.notice,.scene-desc,.key-help:last-child{display:none}
+      .main{gap:8px}.transport,.grid,.bottom{grid-template-columns:1fr}.transport{padding:10px;gap:8px;border-radius:8px}.mobile-picker{display:flex;align-items:center;gap:8px}.mobile-picker label{font-size:11px;color:#b9d1d2}.mobile-picker select{flex:1;min-width:0;background:#1a292d;color:#eef6f6;border:1px solid #718a90;border-radius:5px;height:34px;padding:0 6px}.eyebrow{font-size:10px}.scene-title{font-size:20px;margin:2px 0}.transport-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.btn{min-height:38px;padding:6px 7px;font-size:12px}
+      .grid,.bottom{gap:8px}.panel{padding:10px;border-radius:8px}.panel-head{margin-bottom:7px}.panel-head h2{font-size:14px}.panel-head .pill{display:none}.channel{padding:7px 0;gap:4px 8px}.channel-name{font-size:13px}.channel-note{font-size:10px;margin-top:1px}.channel-controls{gap:5px}.channel-controls .pill{font-size:10px;padding:2px 5px}.tiny{min-height:30px;font-size:11px}.slider-row{gap:8px}.slider-row input{height:16px}.slider-row output{font-size:10px}.cue-grid{gap:6px}.cue{min-height:42px;padding:7px 9px;font-size:12px;border-radius:6px}.cue kbd,#cueHint,.bottom .panel:nth-child(2),.bottom .key-help{display:none}.bottom .panel{padding:8px 10px}.bottom .panel-head{margin-bottom:4px}.master{gap:8px}.master label,.master output{font-size:11px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div><h1>10,000 Years of Smoke</h1><p class="subtitle">Sound desk · rehearsal audio</p></div>
+      <div class="status"><span class="dot"></span><span id="status">Desk ready</span></div>
+    </header>
+
+    <aside class="sidebar" aria-label="Scene list">
+      <h2>Scenes</h2>
+      <div class="scene-list" id="sceneList"></div>
+    </aside>
+
+    <main class="main">
+      <div class="notice">Cue timing and levels should be confirmed in rehearsal. Tap a scene to start its ambience.</div>
+      <section class="transport" aria-label="Scene controls">
+        <div class="mobile-picker"><label for="sceneSelect">Scene</label><select id="sceneSelect" aria-label="Choose scene"></select></div>
+        <div><div class="eyebrow" id="scenePosition">Current scene</div><div class="scene-title" id="sceneTitle"></div><p class="scene-desc" id="sceneDescription"></p></div>
+        <div class="transport-actions"><button class="btn" id="fadeButton">Fade out</button><button class="btn primary" id="nextButton">Next scene</button><button class="btn danger" id="stopButton">Stop all</button></div>
+      </section>
+
+      <div class="grid">
+        <section class="panel" aria-labelledby="channelsHeading">
+          <div class="panel-head"><h2 id="channelsHeading">Continuous layers</h2><span class="pill" id="loopPill">Loops ready</span></div>
+          <div class="channel">
+            <div><div class="channel-name">Scene ambience</div><div class="channel-note" id="ambienceName"></div></div>
+            <div class="channel-controls"><span class="pill off" id="ambienceState">Off</span><button class="btn tiny" id="ambienceButton">Start</button></div>
+            <div class="slider-row"><input aria-label="Ambience volume" id="ambienceVolume" type="range" min="0" max="100" value="65"><output id="ambienceValue">65%</output></div>
+          </div>
+          <div class="channel">
+            <div><div class="channel-name">Fire</div><div class="channel-note" id="fireNote">Separate loop</div></div>
+            <div class="channel-controls"><span class="pill off" id="fireState">Off</span><button class="btn tiny" id="fireButton">Start</button></div>
+            <div class="slider-row"><input aria-label="Fire volume" id="fireVolume" type="range" min="0" max="100" value="42"><output id="fireValue">42%</output></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="cuesHeading">
+          <div class="panel-head"><h2 id="cuesHeading">Cue buttons</h2><span class="pill">Trigger on stage cue</span></div>
+          <div class="cue-grid" id="cueGrid"></div><p class="key-help" id="cueHint" style="margin-top:13px"></p>
+        </section>
+      </div>
+
+      <div class="bottom">
+        <section class="panel"><div class="panel-head"><h2>Master</h2><span class="pill">Output level</span></div><div class="master"><label for="masterVolume">Level</label><input id="masterVolume" type="range" min="0" max="100" value="80"><output id="masterValue">80%</output></div><p class="key-help" style="margin-top:17px">Audio output and level meter can be added later.</p></section>
+        <section class="panel"><div class="panel-head"><h2>Action log</h2><span class="pill">Rehearsal aid</span></div><ul class="log" id="log" aria-live="polite"></ul></section>
+      </div>
+      <p class="key-help"><strong>Keyboard:</strong> Space — next scene; 1–4 — scene cues; Esc — stop all. Shortcuts pause while a control is focused.</p>
+    </main>
+  </div>
+  <script>
+    // Scripted sound cues only. File assignments and timing are rehearsal decisions.
+    const scenes = [
+      {name:'Boka Parka',description:'Jordan Valley · c. 780,000 BCE',ambience:'Storm and heavy rain',file:'audio/compressed/loops/ambience_01.m4a',fire:true,fireStart:false,cues:[['Thunder roll','play','audio/compressed/cue_01_thunder.m4a'],['Lightning strike + fire','fireOn','audio/compressed/cue_01_lightning.m4a'],['Storm fades','ambienceOff']],hint:'Fire starts with the lightning strike and continues after the storm fades.'},
+      {name:'Tepe',description:'Anatolia · c. 9,000 BCE',ambience:'Subtle outdoor bed',file:'audio/compressed/loops/ambience_02.m4a',fire:true,cues:[],hint:'Chanting and drumming are performed by the crowd on stage.'},
+      {name:'Hattush',description:'Anatolia · c. 2,800 BCE',ambience:'Outside commotion',file:'audio/compressed/loops/ambience_03.m4a',fire:true,cues:[['Loud crash','play','audio/compressed/cue_03_crash.m4a'],['Brief battle','play','audio/compressed/cue_03_battle.m4a']],hint:'Hammering and screams may be performed live.'},
+      {name:'Uzunqyr',description:'Uzbekistan · 364 BCE',ambience:'Subtle outdoor bed',file:'audio/compressed/loops/ambience_04.m4a',fire:true,cues:[],hint:'The ritual chant is performed on stage.'},
+      {name:'Hermopolis Parva',description:'Egypt · 56 CE',ambience:'Subtle audience bed',file:'audio/compressed/loops/ambience_05.m4a',fire:true,cues:[],hint:'The crowd and scuffle are stage action, not specified playback cues.'},
+      {name:'Sterzing',description:'Alps · 1506 CE',ambience:'Mountain wind / storm',file:'audio/compressed/loops/ambience_06.m4a',fire:true,cues:[['Door pounding','play','audio/compressed/cue_06_pounding.m4a'],['Louder knock','play','audio/compressed/cue_06_louder_knock.m4a']],hint:'The storm remains audible during the silent beat.'},
+      {name:'Trois Arbres',description:'France · 1917 CE',ambience:'Distant, muffled war',file:'audio/compressed/loops/ambience_07.m4a',fire:true,cues:[['Bombers approaching','play','audio/compressed/cue_07_bombers.m4a'],['Bomb explosions begin','play','audio/compressed/cue_07_bombs_begin_v2.m4a']],hint:'Bomb explosions carry into the next scene without a gap.'},
+      {name:'Janya Aqtau',description:'Kazakhstan · 2047 CE',ambience:'Falling bombs',file:'audio/compressed/loops/ambience_08.m4a',fire:true,cues:[['Bombing intensifies','intensify'],['Very loud explosion','play','audio/compressed/cue_08_loud_blast.m4a'],['Sirens','play','audio/compressed/cue_08_sirens_v2.m4a'],['Final great explosion','finalBlast','audio/compressed/cue_08_final_blast.m4a']],hint:'The final blast cuts the fire; silence follows.'},
+      {name:'UEV Vazishta',description:'Starship · ship time 2177',ambience:'Throbbing ship hum',file:'audio/compressed/loops/ambience_09.m4a',fire:false,cues:[['Control panel chirp','play','audio/compressed/cue_09_panel_chirp.m4a'],['Final fire returns','fireOn']],hint:'Fire is absent through the ship scene, then returns after blackout in the final stage direction.'}
+    ];
+    let current=0,ambienceOn=false,fireOn=false,ambienceAudio=null;
+    const $=id=>document.getElementById(id);
+    const fireAudio=new Audio('audio/compressed/loops/fire.m4a');fireAudio.loop=true;fireAudio.preload='auto';fireAudio.playsInline=true;
+    const effects=new Set(),fadeFrames=new WeakMap(),cueCache=new Map();
+    const level=id=>Number($(id+'Volume').value)/100;
+    const target=id=>level('master')*level(id);
+    function setStatus(message){$('status').textContent=message}
+    function play(audio){audio.play().catch(()=>{setStatus('Audio could not play');log('Playback failed: '+audio.src)})}
+    function cancelFade(audio){const frame=fadeFrames.get(audio);if(frame)cancelAnimationFrame(frame);fadeFrames.delete(audio)}
+    function fadeTo(audio,end,ms,pauseAtEnd=false){
+      cancelFade(audio);const start=audio.volume,t0=performance.now();
+      function step(now){const t=Math.min(1,(now-t0)/ms);audio.volume=Math.max(0,Math.min(1,start+(end-start)*t));if(t<1)fadeFrames.set(audio,requestAnimationFrame(step));else{fadeFrames.delete(audio);if(pauseAtEnd){audio.pause();audio.currentTime=0}}}
+      fadeFrames.set(audio,requestAnimationFrame(step));
+    }
+    function stopAudio(audio,ms=0){if(!audio)return;cancelFade(audio);if(ms>0&&!audio.paused)fadeTo(audio,0,ms,true);else{audio.pause();audio.currentTime=0;audio.volume=0}}
+    function startAmbience(){const old=ambienceAudio;const next=new Audio(scenes[current].file);next.loop=true;next.preload='auto';next.playsInline=true;next.volume=0;ambienceAudio=next;play(next);fadeTo(next,target('ambience'),450);if(old)stopAudio(old,450)}
+    function syncFire(ms=350){if(fireOn){if(fireAudio.paused){fireAudio.volume=0;play(fireAudio)}fadeTo(fireAudio,target('fire'),ms)}else stopAudio(fireAudio,ms)}
+    function warmScene(index){if(index>=scenes.length)return;for(const [, ,file] of scenes[index].cues){if(file&&!cueCache.has(file)){const audio=new Audio(file);audio.preload='auto';audio.playsInline=true;audio.load();cueCache.set(file,audio)}}}
+    function playCue(file){if(!file)return;const cached=cueCache.get(file);const audio=cached&&!effects.has(cached)?cached:new Audio(file);audio.currentTime=0;audio.volume=Math.min(1,level('master')*.8);effects.add(audio);audio.onended=()=>effects.delete(audio);play(audio)}
+    function log(message){const li=document.createElement('li');const t=document.createElement('time');t.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});li.append(t,document.createTextNode(message));$('log').prepend(li)}
+    function render(){
+      const scene=scenes[current];
+      $('scenePosition').textContent=`Scene ${current+1} of ${scenes.length}`;
+      $('sceneTitle').textContent=scene.name;$('sceneDescription').textContent=scene.description;$('ambienceName').textContent=scene.ambience;
+      $('ambienceButton').disabled=false;$('ambienceVolume').disabled=false;
+      $('fireButton').disabled=!scene.fire&&!fireOn;$('fireVolume').disabled=!scene.fire&&!fireOn;$('fireNote').textContent=scene.fire?'Separate loop':'Off until the final cue';
+      for(const [prefix,on] of [['ambience',ambienceOn],['fire',fireOn]]){
+        $(prefix+'State').textContent=on?'On':'Off';$(prefix+'State').classList.toggle('off',!on);$(prefix+'Button').textContent=on?'Stop':'Start';
+      }
+      $('nextButton').disabled=current===scenes.length-1;
+      $('sceneList').innerHTML='';scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='scene'+(i===current?' active':'');b.innerHTML=`<span class="scene-num">${String(i+1).padStart(2,'0')}</span>${s.name}<small>${s.description}</small>`;b.onclick=()=>selectScene(i);$('sceneList').append(b)});
+      $('sceneSelect').innerHTML='';scenes.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${s.name}`;$('sceneSelect').append(o)});$('sceneSelect').value=current;
+      $('cueGrid').innerHTML='';if(!scene.cues.length){const empty=document.createElement('p');empty.className='no-cues';empty.textContent='No triggered sound cues in this scene.';$('cueGrid').append(empty)}
+      scene.cues.forEach(([name,action,file],i)=>{const b=document.createElement('button');b.className='cue';b.innerHTML=`<span>${name}</span><kbd>${i+1}</kbd>`;b.onclick=()=>{playCue(file);if(action==='fireOn'){fireOn=true;syncFire()}if(action==='finalBlast'){fireOn=false;ambienceOn=false;stopAudio(ambienceAudio,250);syncFire(250)}if(action==='ambienceOff'){ambienceOn=false;stopAudio(ambienceAudio,1000)}if(action==='intensify'){$('ambienceVolume').value=90;$('ambienceValue').textContent='90%';if(ambienceAudio)fadeTo(ambienceAudio,target('ambience'),500)}render();log('Cue: '+name)};$('cueGrid').append(b)});$('cueHint').textContent=scene.hint;
+    }
+    function selectScene(index){current=index;warmScene(index);warmScene(index+1);ambienceOn=true;fireOn=scenes[index].fireStart??scenes[index].fire;startAmbience();syncFire();render();log('Scene: '+scenes[index].name);setStatus('Running: '+scenes[index].name)}
+    $('sceneSelect').onchange=e=>selectScene(Number(e.target.value));
+    $('nextButton').onclick=()=>{if(current<scenes.length-1)selectScene(current+1)};
+    $('ambienceButton').onclick=()=>{ambienceOn=!ambienceOn;if(ambienceOn)startAmbience();else stopAudio(ambienceAudio,350);render();log('Ambience '+(ambienceOn?'started':'stopped'))};
+    $('fireButton').onclick=()=>{if(!scenes[current].fire&&!fireOn)return;fireOn=!fireOn;syncFire();render();log('Fire '+(fireOn?'started':'stopped'))};
+    $('fadeButton').onclick=()=>{ambienceOn=false;fireOn=false;stopAudio(ambienceAudio,1200);syncFire(1200);for(const audio of effects)stopAudio(audio,1200);render();log('All audio faded');setStatus('Layers off')};
+    $('stopButton').onclick=()=>{ambienceOn=false;fireOn=false;stopAudio(ambienceAudio);stopAudio(fireAudio);for(const audio of effects)stopAudio(audio);effects.clear();render();log('All audio stopped');setStatus('All stopped')};
+    for(const id of ['ambience','fire','master']){$(id+'Volume').addEventListener('input',e=>{cancelFade(ambienceAudio);cancelFade(fireAudio);$(id+'Value').textContent=e.target.value+'%';if(ambienceAudio&&!ambienceAudio.paused)ambienceAudio.volume=target('ambience');if(!fireAudio.paused)fireAudio.volume=target('fire');for(const audio of effects)audio.volume=Math.min(1,level('master')*.8)})}
+    document.addEventListener('keydown',e=>{if(['INPUT','BUTTON','SELECT'].includes(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();$('nextButton').click()}else if(e.key==='Escape')$('stopButton').click();else if(/^[1-4]$/.test(e.key))$('cueGrid').querySelectorAll('button')[Number(e.key)-1]?.click()});
+    warmScene(0);warmScene(1);render();log('Sound desk opened');
+  </script>
+</body>
+</html>
