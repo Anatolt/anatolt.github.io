@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound options — 10,000 Years of Smoke</title>
+  <style>
+    :root{font-family:Inter,Arial,sans-serif;color:#ecf0ef;background:#15191b;--panel:#22292b;--line:#405054;--muted:#aec0c1;--accent:#80dce2;--warm:#f0bb70}
+    *{box-sizing:border-box}body{margin:0}a{color:var(--accent)}a:focus-visible,select:focus-visible,summary:focus-visible,audio:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .wrap{max-width:980px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-bottom:1px solid var(--line);padding-bottom:17px}
+    h1{font-size:clamp(23px,4vw,36px);line-height:1.08;letter-spacing:-.04em;margin:0 0 7px}h2{font-size:17px;margin:0}.lede{font-size:13px;color:var(--muted);max-width:67ch;line-height:1.5;margin:0}.desk{white-space:nowrap;text-decoration:none;background:#2e4449;border:1px solid #6c939a;padding:9px 12px;border-radius:7px;font-size:13px;font-weight:650}
+    .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;background:#15191b;border-bottom:1px solid var(--line)}.bar label{font-size:12px;color:var(--muted)}select{background:#263235;border:1px solid #71898d;color:#eef6f5;padding:8px 11px;border-radius:6px;min-width:170px}.count{font-size:12px;color:var(--muted)}
+    .intro{padding:14px 0;font-size:12px;line-height:1.55;color:var(--muted)}.intro strong{color:#e9eeee}.groups{display:grid;gap:10px;padding-bottom:24px}
+    details{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}details[open]{border-color:#5c767b}summary{cursor:pointer;list-style:none;padding:15px;display:grid;grid-template-columns:45px minmax(0,1fr) auto;gap:9px;align-items:center}summary::-webkit-details-marker{display:none}.scene{font-size:12px;color:var(--warm);font-weight:700}.summary-text{min-width:0}.summary-title{font-weight:680;font-size:16px}.summary-context{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:3px}.num{font-size:11px;color:var(--muted);white-space:nowrap}
+    .options{border-top:1px solid var(--line);padding:10px 15px 15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.option{min-width:0;background:#2c3538;border:1px solid #506064;border-radius:7px;padding:12px}.option h3{font-size:14px;line-height:1.35;margin:0 0 7px}.meta{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:9px}.option audio{display:block;width:100%;height:34px}.source{font-size:11px;margin-top:9px}.source a{font-weight:600}.note{font-size:11px;color:var(--muted);line-height:1.45;margin:11px 15px 15px}.footer{border-top:1px solid var(--line);padding:16px 0 28px;color:var(--muted);font-size:12px;line-height:1.6}
+    @media(max-width:600px){.wrap{padding:11px}.top{align-items:flex-start}.desk{font-size:11px;padding:8px}.bar{padding:8px 0}.bar label{display:none}select{width:100%;min-width:0}.count{display:none}summary{padding:11px;grid-template-columns:38px minmax(0,1fr) auto}.summary-title{font-size:14px}.summary-context{font-size:11px}.options{grid-template-columns:1fr;padding:8px;gap:8px}.option{padding:9px}.option audio{height:36px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div><h1>Sound options</h1><p class="lede">10,000 Years of Smoke · audition alternatives for scripted sound cues</p></div>
+      <a class="desk" href="./">Open sound desk</a>
+    </header>
+    <div class="bar"><label for="sceneFilter">Show scene</label><select id="sceneFilter" aria-label="Filter by scene"><option value="all">All scenes</option><option value="1">1 · Boka Parka</option><option value="2">2 · Tepe</option><option value="3">3 · Hattush</option><option value="4">4 · Uzunqyr</option><option value="5">5 · Hermopolis Parva</option><option value="6">6 · Sterzing</option><option value="7">7 · Trois Arbres</option><option value="8">8 · Janya Aqtau</option><option value="9">9 · UEV Vazishta</option></select><span class="count">26 previews · 13 sound tasks</span></div>
+    <p class="intro"><strong>How to use:</strong> play the two options for a cue and choose the one that fits the staging. These are short audition excerpts from CC0 recordings on Freesound. They have not replaced the sounds in the desk. Use the source links for the full recordings; final cue timing and levels should be set in rehearsal.</p>
+    <main class="groups" id="groups"></main>
+    <footer class="footer">Scene 2 chanting and drumming, Scene 4 ritual chanting, and Scene 5 crowd action are performed on stage in the script. No extra playback cue is proposed for them. All hosted excerpts are from recordings marked <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> on their linked Freesound pages.</footer>
+  </div>
+  <script>
+    const groups = [
+      {id:'fire',scene:'1–9',scenes:'1 2 3 4 5 6 7 8 9',title:'Fire',context:'Separate continuous layer. Starts after the lightning strike in Scene 1; stays off on the ship until the final blackout.',note:'Compare close, dry crackles with a softer outdoor fire.'},
+      {id:'rain',scene:'1',scenes:'1',title:'Heavy rain',context:'Boka Parka opens in a storm. AUSA and NOKTA react to heavy rain; the storm later fades.',note:'A steady bed should leave room for dialogue and separate thunder cues.'},
+      {id:'thunder',scene:'1',scenes:'1',title:'Thunder and lightning',context:'Low thunder at the opening; later a distinct lightning strike ignites the fire.',note:'The two options can serve the roll and strike at different levels.'},
+      {id:'crash',scene:'3',scenes:'3',title:'Loud crash',context:'In Hattush, a loud crash is heard from upstage left immediately before soldiers enter.',note:'Choose the weight of the impact to fit the visible entrance.'},
+      {id:'battle',scene:'3',scenes:'3',title:'Brief battle',context:'Soldiers enter; a short fight follows and two characters fall.',note:'Keep the recorded layer short if the actors provide live impacts.'},
+      {id:'wind',scene:'6',scenes:'6',title:'Mountain wind / storm',context:'Strong mountain wind is heard outside in Sterzing. The storm also fills a later silent pause.',note:'The wind should feel outside the room, not on top of the actors.'},
+      {id:'knock',scene:'6',scenes:'6',title:'Knocks at the door',context:'A sudden pounding interrupts the conversation; the second knock is louder.',note:'Use separate takes or raise the second take in the mix.'},
+      {id:'war',scene:'7',scenes:'7',title:'Distant war',context:'Trois Arbres opens with modern war outside, muffled and not immediate.',note:'This is a low background layer, before bombers approach.'},
+      {id:'aircraft',scene:'7',scenes:'7',title:'Approaching bombers',context:'At the end of Trois Arbres, approaching bombers fill the air before bomb explosions take over.',note:'These recordings are propeller aircraft; their exact historical fit needs the director’s approval.'},
+      {id:'blast',scene:'7–8',scenes:'7 8',title:'Bomb explosions',context:'Bombs begin at the Scene 7 transition, intensify in Scene 8, and end with one great explosion.',note:'Both options are isolated blasts; spacing and level create the escalation.'},
+      {id:'siren',scene:'8',scenes:'8',title:'Sirens',context:'After AUSA and NOKTA leave Janya Aqtau, sirens make the crowd look up.',note:'Compare a distant field recording with a clearer city warning tone.'},
+      {id:'ship',scene:'9',scenes:'9',title:'Ship hum',context:'UEV Vazishta begins in darkness with a throbbing hum in the space.',note:'This should stay under dialogue and stop before the final fire image.'},
+      {id:'chirp',scene:'9',scenes:'9',title:'Control panel chirp',context:'A short signal from the control panel surprises THYMONE and SORYL.',note:'A single, readable cue is enough.'}
+    ];
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    fetch('options/manifest.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(items=>{
+      const byGroup=items.reduce((map,item)=>{(map[item.group]??=[]).push(item);return map},{});
+      document.getElementById('groups').innerHTML=groups.map((g,i)=>`<details data-scenes="${g.scenes}" ${i<2?'open':''}><summary><span class="scene">${g.scene}</span><span class="summary-text"><span class="summary-title">${esc(g.title)}</span><span class="summary-context">${esc(g.context)}</span></span><span class="num">2 options</span></summary><div class="options">${(byGroup[g.id]||[]).map((x,n)=>`<article class="option"><h3>${String.fromCharCode(65+n)} · ${esc(x.title)}</h3><div class="meta">${esc(x.creator)} · CC0 · ${x.excerpt_seconds}s excerpt${x.excerpt_start?' from '+x.excerpt_start+'s':''}</div><audio controls preload="none" src="${esc(x.file)}" aria-label="Play ${esc(x.title)}"></audio><div class="source"><a href="${esc(x.source_url)}" target="_blank" rel="noopener">Original recording ↗</a></div></article>`).join('')}</div><p class="note">${esc(g.note)}</p></details>`).join('');
+      document.querySelectorAll('audio').forEach(player=>player.addEventListener('play',()=>document.querySelectorAll('audio').forEach(other=>{if(other!==player)other.pause()})));
+      const filter=document.getElementById('sceneFilter');filter.onchange=()=>document.querySelectorAll('details').forEach(section=>{section.hidden=filter.value!=='all'&&!section.dataset.scenes.split(' ').includes(filter.value);if(filter.value!=='all'&&!section.hidden)section.open=true});
+    }).catch(()=>{document.getElementById('groups').textContent='Sound previews could not load. Reload the page.'});
+  </script>
+</body>
+</html>
